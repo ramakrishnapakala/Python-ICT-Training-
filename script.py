@@ -21,6 +21,17 @@ age.grid(row=1,column=1)
 tk.Label(root,font=(21),text="email").grid(row=2,column=0,padx=10,pady=10)
 email = tk.Entry(root)
 email.grid(row=2,column=1)
+tk.Label(root,font=21,text="Money").grid(row=3,column=0)
+money = tk.Spinbox(
+     root,
+     from_=0,
+     to=5000
+)
+money.grid(row=3,column=1,columnspan=4)
+tk.Label(root,font=21,text="Year").grid(row=4,column=0)
+year = tk.Scale(root,from_=0,to=4,orient=tk.HORIZONTAL)
+year.grid(row=4,column=1)
+
 def display():
      student_name=name.get()
      student_age =age.get()
@@ -33,14 +44,14 @@ def display():
           messagebox.showerror("Warning","Please your email")
      else:
           messagebox.showinfo("Data","Register successfully")
-     print(f"Name: {student_name}\n Age: {age.get()}\n Email: {email.get()}")
+     print(f"Name: {student_name}\n Age: {age.get()}\n Email: {email.get()} \n Money: {money.get()} and studing year {year.get()}")
 # mouse events
 def mouseEvent(event):
       print("Mouse occur",event)
 # to call mouse events
 root.bind("<Button-2>",mouseEvent)
 # buttons
-tk.Button(root,text="submit",font=21,command=display).grid(row=3 ,column=1,columnspan=2)
+tk.Button(root,text="submit",font=21,command=display).grid(row=5 ,column=1,columnspan=2)
 # icon change
 root.iconbitmap("workspace3_122057.ico")
 # bg change
