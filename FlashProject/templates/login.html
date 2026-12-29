@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>login Page</title>
+  </head>
+  <body>
+    <h1>Login Page</h1>
+    {% with messages =get_flashed_messages() %} {% for msg in messages %}
+    <p>{{msg}}</p>
+    {% endfor %} {% endwith %}
+    <form action="/login" method="POST">
+      UserName:
+      <input type="text" name="username" /> <br />
+      Password:
+      <input type="text" name="password" /> <br />
+      <button type="submit">submit</button>
+    </form>
+  </body>
+</html>

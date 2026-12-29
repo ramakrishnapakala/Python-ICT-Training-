@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Data</title>
+    <link rel="stylesheet" href="{{url_for('static',filename="style.css")}}">
+  </head>
+  <body>
+    <h1>Student Details</h1>
+    {% with messages =get_flashed_messages() %} {% for msg in messages %}
+    <p>{{msg}}</p>
+    {% endfor %} {% endwith %}
+    <a href="/logout" style="float: right; background-color: rgb(5, 116, 46); font-size: 35px; padding: 20px; margin: 20px; display: inline-block;color: white;">logout</a>
+    <img src="{{url_for('static',filename='image.png')}}" alt="student image" />
+    {% for student in students %}
+    <h3>Name: {{student.name | upper}}</h3>
+    <h4>Age: {{student.age}}</h4>
+    <h4>Course: {{student.course | title}}</h4>
+    <h4>Marks: {{student.marks}}</h4>
+    {% if student.marks > 35 %}
+    <p style="background-color: lightgreen">pass</p>
+    {% else %}
+    <p style="background-color: lightcoral">fail</p>
+    {% endif %} {% endfor %}
+  </body>
+</html>
