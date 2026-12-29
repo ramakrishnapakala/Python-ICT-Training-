@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student data</title>
+  </head>
+  <body>
+    <table>
+      <tr>
+        <th>Id:</th>
+        <th>Name:</th>
+        <th>Age:</th>
+        <th>Course</th>
+      </tr>
+      {% for std in student %}
+      <tr>
+        <td>{{std.rollno}}</td>
+        <td>{{std.name}}</td>
+        <td>{{std.age}}</td>
+        <td>{{std.cource}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
